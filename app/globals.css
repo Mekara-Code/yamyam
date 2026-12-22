@@ -47,6 +47,8 @@ body { background: white; }
   transition: opacity .32s;
 }
 .site-header[data-compact]::before { opacity: 1; }
+.header-bar, .contact-tomato { display: contents; }
+.header-glass, .handset { display: none; }
 .header-row {
   height: 100%;
   display: grid;
@@ -113,23 +115,132 @@ body { background: white; }
 }
 @media (max-width: 960px) {
   :root {
-    --site-header-height: 66px;
+    --bar-width: min(394px, 100vw - 24px, max(296px, 53svh));
+    --bar-top: clamp(4px, 1svh, 10px);
+    --bar-height: calc(var(--bar-width) * 114 / 360);
+    --site-header-height: calc(var(--bar-top) + var(--bar-height) * .76 + 4px);
     --dock-height: clamp(59px, 17vw, 72px);
     --dock-bottom: max(12px, env(safe-area-inset-bottom, 0px));
     --dock-clearance: calc(var(--dock-height) * 1.4 + var(--dock-bottom) + 10px);
   }
-  html { scroll-padding-bottom: var(--dock-clearance); }
-  .header-row { width: calc(100% - 28px); }
+  html {
+    scroll-padding-top: calc(var(--site-header-height) + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: var(--dock-clearance);
+  }
+  .site-header { background: none; pointer-events: none; }
+  .site-header::before { display: none; }
+  .header-row { width: 100%; }
+  .header-bar {
+    --spring: cubic-bezier(.22, 1.32, .36, 1);
+    position: absolute;
+    display: block;
+    inset: var(--bar-top) 0 auto;
+    margin-inline: auto;
+    width: var(--bar-width);
+    height: var(--bar-height);
+    transform-origin: center top;
+    transition: transform .58s var(--spring);
+  }
+  @supports (transition-timing-function: linear(0, 1)) {
+    .header-bar {
+      /* Damped spring matching the moving indicator in the bottom navigation. */
+      --spring: linear(0, .09 4%, .28 8%, .50 12%, .70 16%, .85 20%, .95 24%,
+        1.01 28%, 1.037 32%, 1.043 37%, 1.032 43%, 1.015 50%, 1 61%, .998 70%, 1);
+    }
+  }
+  .site-header[data-compact] .header-bar { transform: scale(.76); }
+  .header-bar::before {
+    content: "";
+    position: absolute;
+    inset: 15% .4% 24%;
+    border-radius: 100px;
+    background: #fff3e747;
+    -webkit-backdrop-filter: blur(15px) saturate(115%);
+    backdrop-filter: blur(15px) saturate(115%);
+  }
+  .header-glass {
+    position: absolute;
+    display: block;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 8px #762b102a) drop-shadow(0 2px 2px #77331312);
+  }
+  .site-header .header-bar .brand-link {
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0 auto;
+    width: 30%;
+    pointer-events: auto;
+    transform: none;
+    border-radius: 50%;
+  }
+  .brand-logo {
+    filter: drop-shadow(0 3px 3px #50261136);
+    transition: transform .5s var(--spring);
+  }
   .header-contact { display: contents; }
   .header-contact bdi, .nav-title { display: none; }
-  .header-contact a { width: 48px; justify-content: center; }
-  .header-contact a:first-child { grid-area: 1 / 1; }
-  .header-contact a:last-child { grid-area: 1 / 3; justify-self: end; }
-  .header-contact svg { width: 23px; height: 23px; stroke-width: 1.85; }
-  .brand-link { width: clamp(68px,10svh,86px); margin-top: 6px; }
-  .site-header[data-compact] .brand-link { transform: scale(.78); }
+  .header-contact a {
+    position: absolute;
+    top: 4.5%;
+    width: 22%;
+    height: 68%;
+    justify-content: center;
+    border-radius: 50%;
+    outline-offset: -2px;
+    pointer-events: auto;
+  }
+  .header-contact a:first-child { right: 7.7%; }
+  .header-contact a:last-child { left: 7.7%; }
+  .contact-tomato {
+    display: grid;
+    position: relative;
+    justify-items: center;
+    width: 76%;
+    height: 94%;
+    transform-origin: 50% 65%;
+    transition: transform .5s var(--spring);
+  }
+  .header-contact svg {
+    position: absolute;
+    width: 55%;
+    height: 45%;
+    top: 41%;
+    color: white;
+    stroke-width: 2.15;
+  }
+  .header-contact .lucide-phone { display: none; }
+  .header-contact .handset { display: block; width: 45%; top: 39%; }
+  .header-contact .lucide-mail { transform: scaleY(.87); stroke-width: 2.4; }
+  .header-contact a:active .contact-tomato, .brand-link:active .brand-logo {
+    transform: scale(.87);
+    transition: transform .09s ease-out;
+  }
+  @media (hover: hover) {
+    .header-contact a:hover:not(:active) .contact-tomato { transform: translateY(-4%) scale(1.06); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:has([data-story-loading]) .header-bar { transition: none; }
+    body:not(:has([data-story-loading])) .header-bar::before,
+    body:not(:has([data-story-loading])) .header-glass {
+      animation: bar-arrive .58s var(--spring);
+    }
+    body:not(:has([data-story-loading])) .header-contact a {
+      animation: tomato-arrive .55s .06s var(--spring) backwards;
+    }
+  }
+  @keyframes bar-arrive {
+    from { opacity: 0; transform: scale(.75, .9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes tomato-arrive {
+    from { opacity: 0; transform: translateY(-18%) scale(.55); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
   .navigation {
+    pointer-events: auto;
     position: fixed;
     inset: auto 0 var(--dock-bottom);
     margin-inline: auto;
@@ -179,6 +290,10 @@ body { background: white; }
     justify-items: center;
     transition-property: none;
   }
+  .contact-tomato, .dock-tomato {
+    background: url("/images/nav-tomato.webp") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 1px 1px #f7352540) drop-shadow(0 5px 6px #b51a0a57);
+  }
   .dock-tomato {
     position: absolute;
     bottom: 40%;
@@ -186,8 +301,6 @@ body { background: white; }
     height: 100%;
     display: grid;
     justify-items: center;
-    background: url("/images/nav-tomato.webp") center / 100% 100% no-repeat;
-    filter: drop-shadow(0 1px 1px #f7352540) drop-shadow(0 5px 6px #b51a0a57);
     color: white;
   }
   .dock-tomato svg {
@@ -244,9 +357,12 @@ body { background: white; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dock-tomato svg { animation: none; }
-  .navigation .nav-icon { transition-property: none; }
+  .navigation .nav-icon, .header-bar, .contact-tomato, .brand-logo { transition-property: none; }
 }
-@media (max-height: 500px) {
+@media (max-height: 500px) and (max-width: 960px) {
+  :root { --bar-width: min(272px, 100vw - 24px); }
+}
+@media (max-height: 500px) and (min-width: 961px) {
   :root { --site-header-height: 54px; }
   .brand-link { width: 56px; margin-top: 3px; }
 }

@@ -7,6 +7,25 @@ import { Mail, Phone } from "lucide-react";
 import { phone, email } from "@/lib/contact";
 import { DockIcon, DockIndicator, type Section } from "./dock-indicator";
 
+function HeaderGlass() {
+  return (
+    <svg className="header-glass" viewBox="0 0 360 114" aria-hidden="true">
+      <defs>
+        <linearGradient id="header-pearl" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#fff8f1" stopOpacity=".93" />
+          <stop offset=".38" stopColor="#ffe8db" stopOpacity=".73" />
+          <stop offset=".72" stopColor="#fff3e9" stopOpacity=".82" />
+          <stop offset="1" stopColor="#ffe7d6" stopOpacity=".93" />
+        </linearGradient>
+      </defs>
+      <path d="M36 17H324a35 35 0 0 1 0 70H236c-25 0-27 25-56 25s-31-25-56-25H36a35 35 0 0 1 0-70Z"
+        fill="url(#header-pearl)" stroke="white" />
+      <path d="M36 19H324a33 33 0 0 1 0 66H236c-26 0-28 25-56 25s-30-25-56-25H36a33 33 0 0 1 0-66Z"
+        fill="none" stroke="white" strokeOpacity=".78" strokeWidth=".65" />
+    </svg>
+  );
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const home = pathname === "/";
@@ -44,7 +63,8 @@ export function SiteHeader() {
     if (!product || !journal || !company) return;
     const update = () => {
       const line = window.innerHeight * .45;
-      setScrolled(window.scrollY > 48);
+      const top = window.scrollY;
+      if (top > 48 || top < 24) setScrolled(top > 48);
       setSection(company.getBoundingClientRect().top < line ? "company"
         : journal.getBoundingClientRect().top < line ? "journal"
         : product.getBoundingClientRect().top < line ? "product" : "story");
@@ -67,9 +87,27 @@ export function SiteHeader() {
   return (
     <header className="site-header" data-compact={!home || scrolled || undefined}>
       <div className="container header-row">
-        <a className="brand-link" href={home ? "#home" : "/"} aria-label="صفحهٔ اصلی یام‌یام">
-          <Image className="brand-logo" src="/images/yamyam-logo.png" width={120} height={120} alt="" loading="eager" />
-        </a>
+        <div className="header-bar">
+          <HeaderGlass />
+          <a className="brand-link" href={home ? "#home" : "/"} aria-label="صفحهٔ اصلی یام‌یام">
+            <Image className="brand-logo" src="/images/yamyam-logo.png" width={120} height={120} alt="" loading="eager" />
+          </a>
+          <address className="header-contact">
+            <a href={`tel:${phone}`} aria-label={`شماره تماس یام‌یام، ${phone}`}>
+              <span className="contact-tomato">
+                <Phone size={17} aria-hidden="true" />
+                <svg className="handset" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <path d="M6.5 1.6C8.6.4 10.1 1 11.1 3l2.4 4.8c.8 1.7.5 2.8-1 4l-2.1 1.6a21 21 0 0 0 8.2 8.2l1.6-2.1c1.2-1.5 2.3-1.8 4-1l4.8 2.4c2 1 2.6 2.5 1.4 4.6l-1.2 2.1c-1.4 2.5-4 3.8-6.9 3C12.2 28 4 19.8 1.4 9.7c-.8-2.9.5-5.5 3-6.9Z" />
+                </svg>
+              </span>
+              <bdi dir="ltr">{phone}</bdi>
+            </a>
+            <a href={`mailto:${email}`} aria-label={`ایمیل یام‌یام، ${email}`}>
+              <span className="contact-tomato"><Mail size={18} aria-hidden="true" /></span>
+              <bdi dir="ltr">{email}</bdi>
+            </a>
+          </address>
+        </div>
         <nav className="navigation" aria-label="ناوبری اصلی">
           <DockIndicator section={active} index={links.findIndex(link => link.id === active)} />
           {links.map(({ id, label, short, href }) => (
@@ -84,14 +122,6 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <address className="header-contact">
-          <a href={`tel:${phone}`} aria-label={`شماره تماس یام‌یام، ${phone}`}>
-            <Phone size={17} /><bdi dir="ltr">{phone}</bdi>
-          </a>
-          <a href={`mailto:${email}`} aria-label={`ایمیل یام‌یام، ${email}`}>
-            <Mail size={18} /><bdi dir="ltr">{email}</bdi>
-          </a>
-        </address>
       </div>
     </header>
   );

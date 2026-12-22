@@ -419,9 +419,15 @@
   }
   .story:not([data-scrub]) .scene { height: calc(var(--scene-height) - var(--dock-clearance)); }
   .story:not([data-scrub]) .aboutAnchor { top: calc(var(--scene-height) - var(--dock-clearance)); }
-  .story[data-scrub] .track { bottom: auto; top: var(--site-header-height); background: transparent; }
+  .story[data-scrub] .track { bottom: auto; top: env(safe-area-inset-top, 0px); background: transparent; }
 }
 @media (max-width: 960px) and (orientation: portrait) {
+  .openingTitle {
+    margin-top: max(14cqh, calc(var(--bar-top) + var(--bar-height) + env(safe-area-inset-top, 0px) + 10px));
+  }
+  .story[data-scrub] .productLabel {
+    margin-top: max(13svh, calc(var(--site-header-height) + env(safe-area-inset-top, 0px) + 8px));
+  }
   .story[data-scrub] .productDetails { position: static; padding: 0; margin-top: 12px; }
   .story[data-scrub] :is(.copy, .product) .action,
   .story[data-scrub] .spiralCaption { bottom: var(--dock-clearance); }
