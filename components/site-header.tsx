@@ -3,26 +3,38 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpenText, House, Mail, Phone, UsersRound } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { phone, email } from "@/lib/contact";
-
-function ProductIcon() {
-  return (
-    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <ellipse cx="12" cy="4.5" rx="8" ry="2.5" />
-      <path d="M4 4.5v15C4 21 7.6 22 12 22s8-1 8-2.5v-15M4 17c4 2 12 2 16 0" />
-      <path d="M15.2 10.2c-3.9.1-6.4 1.5-6 5.2 3.1.5 5.8-1.3 6-5.2Z" />
-    </svg>
-  );
-}
+import { DockIcon, DockIndicator, type Section } from "./dock-indicator";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const home = pathname === "/";
-  const [section, setSection] = useState("story");
+  const [section, setSection] = useState<Section>("story");
+  const [destination, setDestination] = useState<Section | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const active = home ? section : pathname.startsWith("/about") ? "company" : "journal";
+  const active = home ? destination ?? section : pathname.startsWith("/about") ? "company" : "journal";
+
+  // Keep the tapped tab selected while native smooth scrolling passes other sections.
+  useEffect(() => {
+    if (!destination) return;
+    let timer: number;
+    const release = () => setDestination(null);
+    const scheduleRelease = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(release, 180);
+    };
+    scheduleRelease();
+    window.addEventListener("scroll", scheduleRelease, { passive: true });
+    window.addEventListener("touchstart", release, { passive: true });
+    window.addEventListener("wheel", release, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", scheduleRelease);
+      window.removeEventListener("touchstart", release);
+      window.removeEventListener("wheel", release);
+    };
+  }, [destination]);
 
   useEffect(() => {
     if (!home) return;
@@ -47,11 +59,11 @@ export function SiteHeader() {
   }, [home]);
 
   const links = [
-    { id: "story", label: "داستان یام‌یام", short: "خانه", Icon: House, href: home ? "#story" : "/" },
-    { id: "product", label: "دربارهٔ محصول", short: "محصول", Icon: ProductIcon, href: home ? "#about" : "/#about" },
-    { id: "journal", label: "مجلهٔ یام‌یام", short: "مجله", Icon: BookOpenText, href: home ? "#journal" : "/blog/" },
-    { id: "company", label: "دربارهٔ ما", short: "دربارهٔ ما", Icon: UsersRound, href: home ? "#company" : "/#company" },
-  ];
+    { id: "story", label: "داستان یام‌یام", short: "خانه", href: home ? "#story" : "/" },
+    { id: "product", label: "دربارهٔ محصول", short: "محصول", href: home ? "#about" : "/#about" },
+    { id: "journal", label: "مجلهٔ یام‌یام", short: "مجله", href: home ? "#journal" : "/blog/" },
+    { id: "company", label: "دربارهٔ ما", short: "درباره ما", href: home ? "#company" : "/#company" },
+  ] as const;
   return (
     <header className="site-header" data-compact={!home || scrolled || undefined}>
       <div className="container header-row">
@@ -59,9 +71,14 @@ export function SiteHeader() {
           <Image className="brand-logo" src="/images/yamyam-logo.png" width={120} height={120} alt="" loading="eager" />
         </a>
         <nav className="navigation" aria-label="ناوبری اصلی">
-          {links.map(({ id, label, short, href, Icon }) => (
-            <a key={id} href={href} aria-current={active === id ? (home ? "location" : "page") : undefined}>
-              <span className="nav-icon" aria-hidden="true"><Icon size={23} strokeWidth={1.85} /></span>
+          <DockIndicator section={active} index={links.findIndex(link => link.id === active)} />
+          {links.map(({ id, label, short, href }) => (
+            <a key={id} href={href} aria-current={active === id ? (home ? "location" : "page") : undefined}
+              onClick={event => {
+                if (home && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey &&
+                  window.matchMedia("(max-width: 960px)").matches) setDestination(id);
+              }}>
+              <span className="nav-icon"><DockIcon section={id} /></span>
               <span className="nav-title">{label}</span>
               <span className="nav-short">{short}</span>
             </a>
