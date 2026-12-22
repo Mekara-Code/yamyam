@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from "react";
 import { preparePortraitFrames } from "./portrait-frames";
 import { prepareStoryVideo } from "./story-media";
 
-export const portraitQuery = "(max-width: 760px) and (orientation: portrait)";
+export const portraitQuery = "(max-width: 1024px) and (orientation: portrait)";
 export const desktopVideo = "/videos/yamyam-scroll-desktop";
 export const portraitVideo = "/videos/yamyam-scroll-portrait";
 
@@ -31,7 +31,7 @@ export function useStorySource() {
       const download = new AbortController();
       const base = portrait.matches ? portraitVideo : desktopVideo;
       const format = { base, motion: motion.matches, portrait: portrait.matches };
-      const fallback = { ...format, kind: "video", url: `${base}.mp4` } as const;
+      const fallback = { ...format, kind: "video", url: `${base}.mp4?v=2` } as const;
       let timer: number;
 
       const onStall = () => {

@@ -1,0 +1,63 @@
+.page { background: var(--paper); padding: calc(var(--site-header-height) + 32px) 0 84px; }
+.wrap { max-width: 1040px; width: calc(100% - 10vw); margin-inline: auto; }
+.page h1, .page h2 { font-weight: 900; line-height: 1.45; letter-spacing: -.035em; text-wrap: balance; }
+.intro { text-align: center; margin-block: 36px 58px; }
+.intro p, .category { color: #924720; font-weight: 750; }
+.intro h1 { font-size: clamp(48px, 7vw, 94px); }
+.intro em, .read, .product strong { color: var(--brand); font-style: normal; }
+.entry {
+  display: grid;
+  grid-template-columns: 44% auto;
+  gap: clamp(26px,4.8vw,80px);
+  align-items: center;
+  border-top: 1px solid #49230d24;
+  padding-block: 36px;
+}
+.entry img, .hero { border-radius: 26px; width: 100%; display: block; }
+.entry:hover h2, .crumbs a:hover { color: var(--brand); }
+.entry h2 { font-size: clamp(24px,2.4vw,38px); margin: 6px 0 12px; transition: color .2s; }
+.entry p, .body p { color: #533c32; line-height: 2.1; }
+.read { margin-top: 12px; display: inline-flex; gap: 12px; align-items: center; font-weight: 800; }
+.crumbs { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 650; }
+.crumbs a { padding-block: 10px; color: var(--brand); }
+.head { margin: 36px auto; max-width: 880px; text-align: center; }
+.head h1 { font-size: clamp(30px, 4vw, 62px); }
+.head p { margin-top: 18px; color: #70534a; }
+.head span { margin-inline: 10px; }
+.hero { object-fit: cover; aspect-ratio: 2.05; }
+.body { margin: 50px auto; max-width: 720px; font-size: clamp(17px, 1.3vw, 20px); }
+.body > p { font-size: 1.09em; font-weight: 550; }
+.body h2, .related > h2 { font-size: clamp(24px,2vw,33px); margin-block: 36px 12px; }
+.ingredients { background: #ffead9; border-radius: 24px; padding: 26px 30px; margin-block: 35px; }
+.ingredients h2, .ingredients ul { margin-block: 0; }
+.ingredients ul { padding-inline-start: 20px; margin-top: 15px; }
+.ingredients li { margin-block: 5px; }
+.ingredients li::marker { color: var(--brand); }
+.product {
+  margin-top: 54px;
+  padding: 18px;
+  background: white;
+  border-radius: 24px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.product img { rotate: -8deg; transition: rotate .3s; width: clamp(62px,13vw,92px); }
+.product:hover img { rotate: 0deg; }
+.product strong { display: flex; align-items: center; gap: 6px; font-size: 15px; margin-top: 4px; }
+.related { padding-top: 8px; border-top: 1px solid #49230d24; }
+.related > h2 { margin-bottom: 24px; }
+.related article a { aspect-ratio: 1.35; }
+@media (max-width: 740px) {
+  .page { padding-top: calc(var(--site-header-height) + 16px); padding-bottom: 44px; }
+  .entry { grid-template-columns: 1fr; gap: 20px; padding-block: 30px; }
+  .intro { margin: 18px 0 28px; }
+  .head { margin-block: 23px; }
+  .hero { aspect-ratio: 1.32; }
+  .body { margin-top: 26px; }
+  .ingredients { padding: 20px; }
+  .related article a { aspect-ratio: 1.1; }
+  .product { gap: 18px; }
+}

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
+import { Footer } from "@/components/journal";
+import { site } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "یام‌یام | از گوجه تا قوطی",
-  description: "ویدیوی رب گوجه‌فرنگی یام‌یام را با اسکرول دنبال کنید.",
+  metadataBase: new URL(site),
+  title: "یام‌یام",
+  applicationName: "یام‌یام",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -14,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
         <SiteHeader />
         <main id="main-content" tabIndex={-1}>{children}</main>
+        <Footer />
       </body>
     </html>
   );

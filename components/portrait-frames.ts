@@ -1,7 +1,7 @@
 import { fetchStoryAsset } from "./story-media";
 
-const frameWidth = 360;
-const frameHeight = 640;
+const frameWidth = 400;
+const frameHeight = 800;
 const columns = 4;
 const framesPerSheet = 16;
 const sheetCount = 15;
@@ -13,7 +13,7 @@ type Sheet = {
 };
 
 function sheetUrl(index: number) {
-  return `/videos/portrait-frames/${index}.webp`;
+  return `/videos/portrait-frames/${index}.webp?v=2`;
 }
 
 export async function preparePortraitFrames(
@@ -80,7 +80,9 @@ export function createPortraitFrames(
     const y = Math.floor(offset / columns) * frameHeight;
     context.drawImage(sheet.image, x, y, frameWidth, frameHeight, 0, 0, frameWidth, frameHeight);
 
-    if (drawnFrame === -1) canvas.dataset.ready = "";
+    // Leave the full-resolution poster visible while the story is at rest.
+    if (requestedFrame === 0) delete canvas.dataset.ready;
+    else if (drawnFrame <= 0) canvas.dataset.ready = "";
     drawnFrame = requestedFrame;
     onFrame(drawnFrame / lastFrame);
   };

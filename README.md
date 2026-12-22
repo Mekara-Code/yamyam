@@ -25,6 +25,15 @@ The project uses Next.js static export. The production files are generated in `o
 - Scroll in either direction to seek through the product video. Framer Motion renders the progress line and the opening and closing copy.
 - Readers who prefer reduced motion can use the video’s native controls.
 - The videos in `public/videos/` use the supplied 30 fps landscape and 24 fps portrait clips, with frequent keyframes for seeking.
+- Portrait playback uses 240 frames at 400 × 800, grouped into 15 sheets. The opening frame uses the higher resolution poster. When replacing the sheets, update the cache version in `components/portrait-frames.ts`.
+
+## Publishing a journal article
+
+1. Add an entry to `posts` in [lib/journal.ts](lib/journal.ts) with a unique URL slug, publication date, photo name, Persian copy, and descriptive alternative text. List the newest posts first. The first three appear on the home page.
+2. Save the article photo in `public/images/journal/` as `<photo>-720.webp` (720 × 480) and `<photo>-1440.webp` (1440 × 960). Keep the main subject in the centre for the narrower home page cards.
+3. Run `npm run build`. Check the exported article, canonical URL, and `out/sitemap.xml` before publishing. The site URL is configured in `lib/seo.ts`.
+
+The [photo prompts](docs/journal-photography.md) describe the style used for the first three stories.
 
 ## Product assets
 

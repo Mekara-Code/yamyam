@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
-import { ArrowDown, ArrowDownLeft } from "lucide-react";
+import { motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue, type MotionStyle } from "framer-motion";
+import { ArrowDown, ArrowDownLeft, BookOpen } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
@@ -22,6 +22,30 @@ const spiralHold = 0.451;
 const spiralEnd = 0.514;
 const productStart = 0.813;
 const finalHold = 0.942;
+
+// Fixed positions keep the server and client renders identical.
+const droplets = [
+  [4, 29, 9], [10, 25, 5], [24, 15, 7], [38, 21, 12], [48, 33, 6], [52, 28, 4],
+  [62, 18, 7], [86, 27, 5], [93, 22, 10], [96, 64, 5], [8, 67, 7], [5, 75, 13],
+  [23, 86, 9], [40, 84, 5], [56, 80, 10], [62, 68, 6], [81, 82, 7], [93, 77, 13],
+];
+
+function Splash({ progress }: { progress: MotionValue<number> }) {
+  const zoom = useTransform(progress, [0, .22], [1, 1.4]);
+  const spin = useTransform(progress, [0, .28], [0, 17]);
+  const opacity = useTransform(progress, [0, .16, .28], [1, .92, 0]);
+  const display = useTransform(() => progress.get() >= .28 ? "none" : "block");
+  return (
+    <motion.div aria-hidden="true" className={styles.splash} style={{ scale: zoom, rotate: spin, opacity, display }}>
+      {droplets.map(([left, top, size], index) => (
+        <i key={index} style={{ left: left + "%", top: top + "%", width: size,
+          animationDelay: -(index * 1.7) + "s", animationDuration: (5 + index % 4) + "s" }} />
+      ))}
+      {[0, 1, 2].map((index) => <Image key={index} width={96} height={96} alt=""
+        src="/images/tomato-story/basil.webp" loading="eager" />)}
+    </motion.div>
+  );
+}
 
 type Cue = [start: number, settle: number] | [start: number, settle: number, leave: number, end: number];
 
@@ -59,13 +83,17 @@ export function VideoStory() {
 
   const progress = useMotionValue(0);
   const renderedProgress = useMotionValue(0);
+  const tabletZoom = useTransform(renderedProgress, [.04, .32, .76, .94], [1, 1.68, 1.68, 1]);
+  const tabletBackdrop = useTransform(renderedProgress, [.78, .94], [0, 1]);
+  const focusX = useTransform(renderedProgress, [0, .18, .4], ["35%", "45%", "73%"]);
+  const trackOpacity = useTransform(progress, [.94, 1], [1, 0]);
   const openingOpacity = useTransform(renderedProgress, [0.108, 0.148], [1, 0]);
   const openingVisibility = useTransform(() => renderedProgress.get() < 0.148 ? "visible" : "hidden");
   const openingLineY = useTransform(renderedProgress, [0.071, 0.125], ["0%", "-76%"]);
   const openingLineOpacity = useTransform(renderedProgress, [0.079, 0.125], [1, 0]);
-  const openingAccentY = useTransform(renderedProgress, [0, 0.054, 0.091, 0.148], ["13%", "0%", "0%", "-67%"]);
+  const openingAccentY = useTransform(renderedProgress, [0.091, 0.148], ["0%", "-67%"]);
   const openingAccentOpacity = useTransform(renderedProgress, [0.098, 0.148], [1, 0]);
-  const underlineScale = useTransform(renderedProgress, [0, 0.055], [0.16, 1]);
+  const underlineScale = useTransform(renderedProgress, [0, 0.105], [1, 0.4]);
   const startButtonOpacity = useTransform(renderedProgress, [0.065, 0.107], [1, 0]);
   const startButtonVisibility = useTransform(() => renderedProgress.get() < 0.107 ? "visible" : "hidden");
 
@@ -103,7 +131,7 @@ export function VideoStory() {
 
     const playhead = { progress: 0 };
     const canvas = canvasRef.current;
-    const directVideo = source.base + ".mp4";
+    const directVideo = source.base + ".mp4?v=2";
     let frames: ReturnType<typeof createPortraitFrames> = null;
     let frameRequest: number | null = null;
     let readyTimer: number | undefined;
@@ -114,7 +142,7 @@ export function VideoStory() {
 
     setVideoReady(false);
     setFailed(false);
-    video.poster = source.base + "-poster.webp";
+    video.poster = source.base + "-poster.webp?v=2";
     video.pause();
 
     function showMedia() {
@@ -225,8 +253,8 @@ export function VideoStory() {
 
       triggerRef.current = scrub.scrollTrigger ?? null;
       const trigger = triggerRef.current;
-      if (!initialAnchorHandled.current && window.location.hash === "#about") {
-        document.getElementById("about")?.scrollIntoView({ behavior: "instant" });
+      if (!initialAnchorHandled.current && ["#about", "#journal"].includes(window.location.hash)) {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
       } else if (trigger && retainedScrollProgress.current !== null) {
         const top = trigger.start + (trigger.end - trigger.start) * retainedScrollProgress.current;
         window.scrollTo({ top, behavior: "instant" });
@@ -251,7 +279,8 @@ export function VideoStory() {
     }
 
     return () => {
-      retainedScrollProgress.current = triggerRef.current?.progress ?? null;
+      const previous = triggerRef.current;
+      retainedScrollProgress.current = previous && window.scrollY <= previous.end ? previous.progress : null;
       stopScrubbing();
       if (frameRequest !== null) cancelAnimationFrame(frameRequest);
       window.clearTimeout(readyTimer);
@@ -306,10 +335,11 @@ export function VideoStory() {
 
       <div className={styles.stage}>
         <div className={styles.scene}>
-          <div className={styles.media} data-ready={videoReady && !failed ? "" : undefined}>
+          <motion.div className={styles.media} data-ready={videoReady && !failed ? "" : undefined}
+            style={{ "--tablet-zoom": tabletZoom, "--matte": tabletBackdrop, "--focus-x": focusX } as MotionStyle}>
             <picture>
-              <source media={portraitQuery} srcSet={`${portraitVideo}-poster.webp`} width={720} height={1280} />
-              <Image src={`${desktopVideo}-poster.webp`} alt="" width={1600} height={900}
+              <source media={portraitQuery} srcSet={`${portraitVideo}-poster.webp?v=2`} width={720} height={1440} />
+              <Image src={`${desktopVideo}-poster.webp?v=2`} alt="" width={1600} height={900}
                 loading="eager" fetchPriority="high" />
             </picture>
             <video
@@ -323,11 +353,12 @@ export function VideoStory() {
               data-failed={failed ? "" : undefined}
               aria-label={storyMediaLabel}
             >
-              <source src={`${portraitVideo}.mp4`} type="video/mp4" media={portraitQuery} />
-              <source src={`${desktopVideo}.mp4`} type="video/mp4" />
+              <source src={`${portraitVideo}.mp4?v=2`} type="video/mp4" media={portraitQuery} />
+              <source src={`${desktopVideo}.mp4?v=2`} type="video/mp4" />
             </video>
             <canvas ref={canvasRef} role="img" aria-label={storyMediaLabel} />
-          </div>
+          </motion.div>
+          <Splash progress={progress} />
 
           <motion.div className={`${styles.caption} ${styles.copy}`}
             style={scrubEnabled ? { opacity: openingOpacity, visibility: openingVisibility } : undefined}>
@@ -343,8 +374,10 @@ export function VideoStory() {
                 </motion.em>
               </span>
             </h1>
-            <motion.div className={styles.underline} aria-hidden="true"
-              style={scrubEnabled ? { scaleX: underlineScale, opacity: openingAccentOpacity } : undefined} />
+            <motion.svg viewBox="0 0 252 18" className={styles.underline} aria-hidden="true"
+              style={scrubEnabled ? { scaleX: underlineScale, opacity: openingAccentOpacity } : undefined}>
+              <path fill="currentColor" d="M2 13Q88 -9 239 6L251 10Q124 3 11 17ZM217 11Q147 8 111 15Q160 12 217 13Z" />
+            </motion.svg>
             {scrubEnabled ? (
               <motion.button ref={startButtonRef} className={styles.action} type="button"
                 style={{ opacity: startButtonOpacity, visibility: startButtonVisibility }}
@@ -397,12 +430,13 @@ export function VideoStory() {
               <dt>وزن خالص</dt>
               <dd>۸۰۰ گرم</dd>
             </dl>
+            <a href="#journal" className={styles.action}><BookOpen size={18} />مجلهٔ یام‌یام <ArrowDown size={16} /></a>
           </motion.div>
         </motion.section>
 
-        <div className={styles.track} aria-hidden="true">
+        <motion.div className={styles.track} aria-hidden="true" style={{ opacity: trackOpacity }}>
           <motion.span style={{ scaleX: progress }} />
-        </div>
+        </motion.div>
       </div>
       {showLoader && <StoryLoading progress={loadingProgress} ready={firstMediaReady} onComplete={finishLoader} />}
     </section>
