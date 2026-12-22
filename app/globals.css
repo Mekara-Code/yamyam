@@ -115,7 +115,7 @@ body { background: white; }
 }
 @media (max-width: 960px) {
   :root {
-    --bar-width: min(394px, 100vw - 24px, max(296px, 53svh));
+    --bar-width: min(406px, 100vw - 12px, max(308px, 53svh + 12px));
     --bar-top: clamp(4px, 1svh, 10px);
     --bar-height: calc(var(--bar-width) * 114 / 360);
     --site-header-height: calc(var(--bar-top) + var(--bar-height) * .76 + 4px);
@@ -193,6 +193,8 @@ body { background: white; }
   }
   .header-contact a:first-child { right: 7.7%; }
   .header-contact a:last-child { left: 7.7%; }
+  .header-contact a[href^="tel:"] .contact-tomato { rotate: 10deg; }
+  .header-contact a[href^="mailto:"] .contact-tomato { rotate: -10deg; }
   .contact-tomato {
     display: grid;
     position: relative;
@@ -360,7 +362,7 @@ body { background: white; }
   .navigation .nav-icon, .header-bar, .contact-tomato, .brand-logo { transition-property: none; }
 }
 @media (max-height: 500px) and (max-width: 960px) {
-  :root { --bar-width: min(272px, 100vw - 24px); }
+  :root { --bar-width: min(284px, 100vw - 12px); }
 }
 @media (max-height: 500px) and (min-width: 961px) {
   :root { --site-header-height: 54px; }
