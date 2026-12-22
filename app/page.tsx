@@ -1,5 +1,6 @@
 import { VideoStory } from "@/components/video-story";
 import { Journal } from "@/components/journal";
+import { AboutSection } from "@/components/about-section";
 import { StructuredData } from "@/components/structured-data";
 import { pageMetadata, publisher, site } from "@/lib/seo";
 
@@ -22,6 +23,7 @@ export default function Home() {
       }} />
       <VideoStory />
       <Journal />
+      <AboutSection />
     </>
   );
 }

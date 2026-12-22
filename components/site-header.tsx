@@ -28,11 +28,13 @@ export function SiteHeader() {
     if (!home) return;
     const product = document.getElementById("about");
     const journal = document.getElementById("journal");
-    if (!product || !journal) return;
+    const company = document.getElementById("company");
+    if (!product || !journal || !company) return;
     const update = () => {
       const line = window.innerHeight * .45;
       setScrolled(window.scrollY > 48);
-      setSection(journal.getBoundingClientRect().top < line ? "journal"
+      setSection(company.getBoundingClientRect().top < line ? "company"
+        : journal.getBoundingClientRect().top < line ? "journal"
         : product.getBoundingClientRect().top < line ? "product" : "story");
     };
     update();
@@ -48,7 +50,7 @@ export function SiteHeader() {
     { id: "story", label: "داستان یام‌یام", short: "خانه", Icon: House, href: home ? "#story" : "/" },
     { id: "product", label: "دربارهٔ محصول", short: "محصول", Icon: ProductIcon, href: home ? "#about" : "/#about" },
     { id: "journal", label: "مجلهٔ یام‌یام", short: "مجله", Icon: BookOpenText, href: home ? "#journal" : "/blog/" },
-    { id: "company", label: "دربارهٔ ما", short: "دربارهٔ ما", Icon: UsersRound, href: "/about/" },
+    { id: "company", label: "دربارهٔ ما", short: "دربارهٔ ما", Icon: UsersRound, href: home ? "#company" : "/#company" },
   ];
   return (
     <header className="site-header" data-compact={!home || scrolled || undefined}>

@@ -253,7 +253,7 @@ export function VideoStory() {
 
       triggerRef.current = scrub.scrollTrigger ?? null;
       const trigger = triggerRef.current;
-      if (!initialAnchorHandled.current && ["#about", "#journal"].includes(window.location.hash)) {
+      if (!initialAnchorHandled.current && ["#about", "#journal", "#company"].includes(window.location.hash)) {
         document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
       } else if (trigger && retainedScrollProgress.current !== null) {
         const top = trigger.start + (trigger.end - trigger.start) * retainedScrollProgress.current;

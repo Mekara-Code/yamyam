@@ -60,7 +60,7 @@ export function Footer() {
         </a>
         <nav aria-label="پیوندهای پایین صفحه">
           <a href="/blog/">مجلهٔ یام‌یام</a>
-          <a href="/about/">دربارهٔ ما</a>
+          <a href="/#company">دربارهٔ ما</a>
         </nav>
         <address>
           <a href={`tel:${phone}`}><Phone size={17} /><bdi dir="ltr">{phone}</bdi></a>

@@ -1,7 +1,5 @@
-.page {
-  background: var(--paper);
-  padding-top: var(--site-header-height);
-}
+.about { background: var(--paper); }
+.about[data-standalone] { padding-top: var(--site-header-height); }
 .story {
   display: grid;
   grid-template-columns: 1fr 1.17fr;
@@ -20,7 +18,7 @@
   color: #884528;
 }
 .heading p::before { content: ""; width: 32px; height: 3px; background: var(--brand); }
-.heading h1 {
+.heading :is(h1, h2) {
   font-size: clamp(48px, 5.6vw, 90px);
   font-weight: 900;
   letter-spacing: -.05em;
@@ -72,7 +70,7 @@ main:has(.contact) + footer address { display: none; }
   .heading { align-self: center; text-align: center; }
   .heading p { justify-content: center; font-size: 14px; }
   .heading p::after { content: ""; width: 32px; height: 3px; background: var(--brand); }
-  .heading h1 { font-size: clamp(41px, 11vw, 66px); }
+  .heading :is(h1, h2) { font-size: clamp(41px, 11vw, 66px); }
   .links { font-size: 14px; gap: 12px; justify-content: space-between; }
   .links a:first-child { padding-inline: 16px; }
   .contact { flex-direction: column; align-items: start; padding-block: 32px; gap: 16px; }
