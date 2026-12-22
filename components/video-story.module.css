@@ -334,7 +334,7 @@
   .openingTitle { margin-top: max(79px,14cqh); }
   .underline { width: 38%; margin: -3px auto 0; }
   .action { min-height: 48px; font-size: 15px; padding-inline: 23px; gap: 14px; }
-  .story[data-scrub] :is(.copy, .productDetails) .action {
+  .story[data-scrub] :is(.copy, .product) .action {
     position: absolute;
     bottom: max(8%, env(safe-area-inset-bottom));
     left: 50%;
@@ -365,7 +365,7 @@
     inset: auto 0 5% 0;
     padding-bottom: 62px;
   }
-  .story[data-scrub] .productDetails .action { bottom: 0; }
+  .story[data-scrub] .product .action { bottom: 5%; }
   .specification { margin-top: 0; }
   .story[data-scrub] .specification { justify-content: center; }
 }
@@ -410,6 +410,33 @@
   .action { margin-block-start: 8px; min-height: 44px; padding-inline: 16px; font-size: 14px; }
   .productLabel { margin-block-end: 5px; }
   .productDetails { margin-block-start: 4px; }
+}
+@media (max-width: 960px) {
+  /* Keep the journal's starting position stable as the mobile browser bar collapses. */
+  .story[data-scrub] { min-height: calc(100lvh + var(--scroll-travel)); }
+  .story[data-scrub] .aboutAnchor {
+    top: calc(var(--scroll-travel) * .98 + var(--site-header-height) + 100lvh - var(--scene-height));
+  }
+  .story:not([data-scrub]) .scene { height: calc(var(--scene-height) - var(--dock-clearance)); }
+  .story:not([data-scrub]) .aboutAnchor { top: calc(var(--scene-height) - var(--dock-clearance)); }
+  .story[data-scrub] .track { bottom: auto; top: var(--site-header-height); background: transparent; }
+}
+@media (max-width: 960px) and (orientation: portrait) {
+  .story[data-scrub] .productDetails { position: static; padding: 0; margin-top: 12px; }
+  .story[data-scrub] :is(.copy, .product) .action,
+  .story[data-scrub] .spiralCaption { bottom: var(--dock-clearance); }
+  .story[data-scrub] .spiralCaption::before { bottom: calc(-1 * var(--dock-clearance)); }
+}
+@media (orientation: portrait) and (max-height: 740px) {
+  .story[data-scrub] .media { height: 92cqh; }
+}
+@media (orientation: portrait) and (max-height: 740px) and (min-aspect-ratio: 11/20) {
+  .story[data-scrub] .media { width: 46cqh; }
+}
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {
+  .story[data-scrub] .product { top: 48%; }
+  .story[data-scrub] .product .action { display: none; }
+  .story[data-scrub] :is(.copy, .spiralCaption) { top: 48%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .splash { display: none; }

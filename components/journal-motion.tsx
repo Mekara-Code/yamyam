@@ -7,15 +7,15 @@ export function JournalMotion({ children }: { children: ReactNode }) {
   useEffect(() => {
     const container = root.current;
     if (!container || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.setAttribute("data-arrived", "");
-        } else if (entry.boundingClientRect.top > window.innerHeight) {
-          entry.target.removeAttribute("data-arrived");
-        }
+        if (!entry.isIntersecting) continue;
+        // The entrance transform can temporarily move the card outside the viewport.
+        observer.unobserve(entry.target);
+        entry.target.setAttribute("data-arrived", "");
       }
-    });
+    }, { rootMargin: "0px 0px 32px" });
     container.querySelectorAll("[data-reveal]").forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, []);

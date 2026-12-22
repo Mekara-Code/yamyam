@@ -58,7 +58,10 @@ export function Footer() {
         <a href="/" aria-label="صفحهٔ اصلی یام‌یام">
           <Image width={76} height={76} alt="" src="/images/yamyam-logo.png" />
         </a>
-        <a href="/blog/">مجلهٔ یام‌یام</a>
+        <nav aria-label="پیوندهای پایین صفحه">
+          <a href="/blog/">مجلهٔ یام‌یام</a>
+          <a href="/about/">دربارهٔ ما</a>
+        </nav>
         <address>
           <a href={`tel:${phone}`}><Phone size={17} /><bdi dir="ltr">{phone}</bdi></a>
           <a href={`mailto:${email}`}><Mail size={18} /><bdi dir="ltr">{email}</bdi></a>

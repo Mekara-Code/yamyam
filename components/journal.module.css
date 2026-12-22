@@ -164,7 +164,8 @@
   .more:hover { transform: translateY(-3px); }
 }
 .footer { padding-block: 30px; color: var(--ink); font-size: 15px; font-weight: 700; }
-.footer > div, .footer address, .footer a { display: flex; align-items: center; }
+.footer > div, .footer address, .footer nav, .footer a { display: flex; align-items: center; }
+.footer nav { gap: clamp(14px, 2vw, 30px); }
 .footer > div { justify-content: space-between; gap: 14px; }
 .footer address { gap: 32px; font-style: normal; }
 .footer a { gap: 8px; min-height: 44px; }
@@ -172,6 +173,7 @@
 .footer > div > a:last-child { justify-content: center; width: 44px; border-radius: 50%; background: #ffefe9; }
 
 @media (max-width: 960px) {
+  .footer { padding-bottom: var(--dock-clearance); }
   .journal .cards { gap: 16px; }
   .journal .card > a { aspect-ratio: .74; }
   .text { left: 6%; bottom: 8%; }
@@ -192,6 +194,8 @@
   .ingredients i:nth-of-type(4) { right: 32%; top: -5vw; }
   .footer > div { flex-wrap: wrap; }
   .footer address { order: 1; width: 100%; }
+  .footer nav { font-size: 14px; }
+  .footer img { width: 58px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .heading[data-arrived] .sparks i::after {
@@ -199,7 +203,7 @@
     animation-duration: .95s;
     animation-timing-function: cubic-bezier(.2,.6,.35,1);
   }
-  .card[data-arrived] { animation: unfold .85s var(--delay) cubic-bezier(.14,.8,.22,1) backwards; }
+  .card[data-arrived] { animation: unfold .65s var(--delay) cubic-bezier(.2,.75,.2,1) backwards; }
   .heading[data-arrived] { animation: appear .65s cubic-bezier(.2,.75,.2,1) backwards; }
   .ingredients[data-arrived] > * { animation: toss .87s cubic-bezier(.18,.85,.3,1.1) backwards; }
   .ingredients[data-arrived] > :nth-child(even) { animation-delay: .14s; }
@@ -210,8 +214,7 @@
   to { top: 98%; transform: scale(.25); opacity: 0; }
 }
 @keyframes unfold {
-  0% { transform: translate3d(var(--entry), 25%, 0) rotate(calc(-4 * var(--turn))) scale(.82); opacity: 0; }
-  80% { transform: translateY(-1.5%) scale(1.01); opacity: 1; }
+  from { transform: translate3d(var(--entry), 28px, 0) rotate(calc(-2 * var(--turn))) scale(.94); opacity: 0; }
   to { transform: none; }
 }
 @keyframes appear {

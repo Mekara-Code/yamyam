@@ -430,8 +430,10 @@ export function VideoStory() {
               <dt>وزن خالص</dt>
               <dd>۸۰۰ گرم</dd>
             </dl>
-            <a href="#journal" className={styles.action}><BookOpen size={18} />مجلهٔ یام‌یام <ArrowDown size={16} /></a>
           </motion.div>
+          <motion.a href="#journal" className={styles.action} style={scrubEnabled ? productDetails : undefined}>
+            <BookOpen size={18} />مجلهٔ یام‌یام <ArrowDown size={16} />
+          </motion.a>
         </motion.section>
 
         <motion.div className={styles.track} aria-hidden="true" style={{ opacity: trackOpacity }}>
