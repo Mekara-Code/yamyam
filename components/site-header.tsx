@@ -4,16 +4,15 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowDownLeft, Mail, Menu, Phone, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-
-const phone = "+989128452467";
-const email = "commercial@yamyamgroup.com";
+import { usePathname } from "next/navigation";
+import { phone, email } from "@/lib/contact";
 
 function HeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
       <nav className="navigation" aria-label="ناوبری اصلی">
         <a href="#story" onClick={onNavigate}>داستان یام‌یام</a>
-        <a href="#about" onClick={onNavigate}>دربارهٔ محصول <ArrowDownLeft size={15} aria-hidden="true" /></a>
+        <a href="/tomato-paste/" onClick={onNavigate}>دربارهٔ محصول <ArrowDownLeft size={15} aria-hidden="true" /></a>
       </nav>
       <address className="header-contact">
         <a href={`tel:${phone}`} onClick={onNavigate} aria-label={`شماره تماس یام‌یام، ${phone}`}>
@@ -30,6 +29,11 @@ function HeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  return pathname.startsWith("/tomato-paste") ? null : <StoryHeader />;
+}
+
+function StoryHeader() {
   const menuRef = useRef<HTMLDialogElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
