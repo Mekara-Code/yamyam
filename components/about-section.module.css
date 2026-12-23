@@ -1,4 +1,7 @@
 .about { background: var(--paper); }
+@media (width > 960px) {
+  .story { scroll-margin-top: calc(-1 * var(--site-header-height)); }
+}
 .about[data-standalone] { padding-top: var(--site-header-height); }
 .story {
   display: grid;
@@ -7,7 +10,7 @@
   align-items: center;
   padding-block: clamp(56px, 7vw, 114px);
   margin-inline: auto;
-  width: min(90%, 1320px);
+  width: min(90%, 1320px, 100% - 2 * var(--side-gutter));
 }
 .heading { align-self: end; }
 .heading p {
@@ -58,7 +61,7 @@
   justify-content: space-between;
   background: linear-gradient(115deg,#a60910,#d52311);
   color: white;
-  padding: 48px max(5%, calc((100% - 1320px) / 2));
+  padding: 48px max(5%, var(--side-gutter), calc((100% - 1320px) / 2));
 }
 .contact h2 { font-size: clamp(26px, 3vw, 46px); font-weight: 900; }
 .contact address { font-style: normal; font-weight: 650; }

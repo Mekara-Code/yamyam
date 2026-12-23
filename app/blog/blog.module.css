@@ -1,5 +1,5 @@
 .page { background: var(--paper); padding: calc(var(--site-header-height) + 32px) 0 84px; }
-.wrap { max-width: 1040px; width: calc(100% - 10vw); margin-inline: auto; }
+.wrap { max-width: 1040px; width: min(90vw, 100% - 2 * var(--side-gutter)); margin-inline: auto; }
 .page h1, .page h2 { font-weight: 900; line-height: 1.45; letter-spacing: -.035em; text-wrap: balance; }
 .intro { text-align: center; margin-block: 36px 58px; }
 .intro p, .category { color: #924720; font-weight: 750; }

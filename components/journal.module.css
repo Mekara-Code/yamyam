@@ -93,6 +93,10 @@
   text-align: start;
 }
 .journal .cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media (width > 960px) {
+  .journal { scroll-margin-top: calc(clamp(20px, 5vw, 80px) - var(--site-header-height)); }
+  .journal :global(.container) { width: calc(100% - 2 * var(--side-gutter)); }
+}
 .card { min-width: 0; --turn: 0deg; --entry: 0%; --delay: 0s; }
 .journal .card:first-child { --turn: 2.8deg; --entry: -28%; }
 .journal .card:nth-child(2) { --delay: .09s; }

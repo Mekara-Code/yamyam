@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useSpring, useTransform, type MotionStyle } from "framer-motion";
 import { useEffect } from "react";
 
 const icons = {
@@ -46,7 +46,8 @@ function glassOutline(x: number) {
     C345 1 359 15 359 33 a32 32 0 0 1 -32 32 H33 a32 32 0 0 1 -32 -32 Z`;
 }
 
-const trackOffset = (x: number) => `translateX(${(x - 180) / 3.6}%)`;
+// The same spring moves along the RTL row or down the desktop column.
+const trackOffset = (x: number) => `${(x - 180) / 3.6}%`;
 
 export function DockIndicator({ section, index }: { section: Section; index: number }) {
   const target = 300 - index * 80;
@@ -56,7 +57,7 @@ export function DockIndicator({ section, index }: { section: Section; index: num
   const offset = useTransform(center, trackOffset);
 
   useEffect(() => {
-    if (reducedMotion || window.matchMedia("(min-width: 961px)").matches) center.jump(target);
+    if (reducedMotion) center.jump(target);
     else center.set(target);
   }, [center, reducedMotion, target]);
 
@@ -74,7 +75,7 @@ export function DockIndicator({ section, index }: { section: Section; index: num
         </defs>
         <motion.path d={outline} fill="url(#dock-pearl)" stroke="#fff" strokeWidth="1" />
       </svg>
-      <motion.span className="dock-track" style={{ transform: offset }} aria-hidden="true">
+      <motion.span className="dock-track" style={{ "--dock-offset": offset } as MotionStyle} aria-hidden="true">
         <span className="dock-tomato">
           <DockIcon key={section} section={section} />
         </span>

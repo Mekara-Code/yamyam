@@ -3,13 +3,13 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import { phone, email } from "@/lib/contact";
 import { DockIcon, DockIndicator, type Section } from "./dock-indicator";
 
 function HeaderGlass() {
   return (
-    <svg className="header-glass" viewBox="0 0 360 114" aria-hidden="true">
+    <svg className="header-glass" viewBox="0 0 360 114" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="header-pearl" x1="0" y1="0" x2="0" y2="1">
           <stop stopColor="#fff8f1" stopOpacity=".93" />
@@ -79,14 +79,14 @@ export function SiteHeader() {
   }, [home]);
 
   const links = [
-    { id: "story", label: "داستان یام‌یام", short: "خانه", href: home ? "#story" : "/" },
-    { id: "product", label: "دربارهٔ محصول", short: "محصول", href: home ? "#about" : "/#about" },
-    { id: "journal", label: "مجلهٔ یام‌یام", short: "مجله", href: home ? "#journal" : "/blog/" },
-    { id: "company", label: "دربارهٔ ما", short: "درباره ما", href: home ? "#company" : "/#company" },
+    { id: "story", label: "خانه", href: home ? "#story" : "/" },
+    { id: "product", label: "محصول", href: home ? "#about" : "/#about" },
+    { id: "journal", label: "مجله", href: home ? "#journal" : "/blog/" },
+    { id: "company", label: "درباره ما", href: home ? "#company" : "/#company" },
   ] as const;
   return (
     <header className="site-header" data-compact={!home || scrolled || undefined}>
-      <div className="container header-row">
+      <div className="header-row">
         <div className="header-bar">
           <HeaderGlass />
           <a className="brand-link" href={home ? "#home" : "/"} aria-label="صفحهٔ اصلی یام‌یام">
@@ -95,7 +95,6 @@ export function SiteHeader() {
           <address className="header-contact">
             <a href={`tel:${phone}`} aria-label={`شماره تماس یام‌یام، ${phone}`}>
               <span className="contact-tomato">
-                <Phone size={17} aria-hidden="true" />
                 <svg className="handset" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
                   <path d="M6.5 1.6C8.6.4 10.1 1 11.1 3l2.4 4.8c.8 1.7.5 2.8-1 4l-2.1 1.6a21 21 0 0 0 8.2 8.2l1.6-2.1c1.2-1.5 2.3-1.8 4-1l4.8 2.4c2 1 2.6 2.5 1.4 4.6l-1.2 2.1c-1.4 2.5-4 3.8-6.9 3C12.2 28 4 19.8 1.4 9.7c-.8-2.9.5-5.5 3-6.9Z" />
                 </svg>
@@ -110,15 +109,13 @@ export function SiteHeader() {
         </div>
         <nav className="navigation" aria-label="ناوبری اصلی">
           <DockIndicator section={active} index={links.findIndex(link => link.id === active)} />
-          {links.map(({ id, label, short, href }) => (
+          {links.map(({ id, label, href }) => (
             <a key={id} href={href} aria-current={active === id ? (home ? "location" : "page") : undefined}
               onClick={event => {
-                if (home && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey &&
-                  window.matchMedia("(max-width: 960px)").matches) setDestination(id);
+                if (home && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) setDestination(id);
               }}>
               <span className="nav-icon"><DockIcon section={id} /></span>
               <span className="nav-title">{label}</span>
-              <span className="nav-short">{short}</span>
             </a>
           ))}
         </nav>

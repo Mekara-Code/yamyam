@@ -1,7 +1,7 @@
 .story {
   --red: var(--brand);
   --paper: #fffaf4;
-  --story-gutter: max(5%, calc((100% - 1320px) / 2));
+  --story-gutter: max(5%, var(--side-gutter), calc((100% - 1320px) / 2));
   --scene-height: 100vh;
   --scroll-travel: clamp(1420px, 229svh, 2700px);
   position: relative;
@@ -301,7 +301,7 @@
   .media :is(img, video, canvas) { object-position: var(--focus-x, 35%) center; }
 }
 @media (orientation: landscape) and (max-aspect-ratio: 3/2) {
-  .copy, .story[data-scrub] .product { inset-inline-start: 3%; }
+  .copy, .story[data-scrub] .product { inset-inline-start: max(3%, var(--side-gutter)); }
   .copy::before {
     content: "";
     position: absolute;
@@ -309,6 +309,16 @@
     z-index: -1;
     background: radial-gradient(ellipse, #ffffffcf, transparent 72%);
   }
+}
+@media (width > 960px) and (orientation: landscape), (width > 1024px) {
+  .story { --story-gutter: max(8vw, var(--side-gutter)); }
+  .media :is(img, video, canvas) { object-position: calc(var(--focus-x, 35%) + 11%) center; }
+  .story[data-scrub] .product { width: calc(33vw - var(--story-gutter)); }
+  .story[data-scrub] .productTitle {
+    font-size: clamp(30px, min(calc((32vw - var(--story-gutter)) / 6), 7.6svh), 73px);
+  }
+  .story[data-scrub] .spiralTitle { font-size: clamp(30px, min(3.55vw, 8svh), 69px); }
+  .story[data-scrub] .productDetails { font-size: clamp(14px, 1.12vw, 18px); }
 }
 @media (max-width: 1024px) and (orientation: portrait) {
   .story {
