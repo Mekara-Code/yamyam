@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { ArrowLeft, ArrowUpLeft, ArrowUp, Mail, Phone } from "lucide-react";
-import { posts, photoPath, postPath, type Post } from "@/lib/journal";
-import { phone, email } from "@/lib/contact";
+import { ArrowLeft, ArrowUpLeft } from "lucide-react";
+import { kitchenPosts, photoPath, postPath, type Post } from "@/lib/journal";
 import { JournalMotion } from "./journal-motion";
 import styles from "./journal.module.css";
 
@@ -43,31 +42,10 @@ export function Journal() {
             <p>مجلهٔ یام‌یام</p>
             <h2 id="journal-title">امروز <em>چی بپزیم؟</em></h2>
           </div>
-          <PostCards items={posts.slice(0, 3)} />
+          <PostCards items={kitchenPosts} />
           <a className={styles.more} href="/blog/">همهٔ مطالب مجله <ArrowLeft size={20} /></a>
         </div>
       </JournalMotion>
     </section>
-  );
-}
-
-export function Footer() {
-  return (
-    <footer className={styles.footer}>
-      <div className="container">
-        <a href="/" aria-label="صفحهٔ اصلی یام‌یام">
-          <Image width={76} height={76} alt="" src="/images/yamyam-logo.png" />
-        </a>
-        <nav aria-label="پیوندهای پایین صفحه">
-          <a href="/blog/">مجلهٔ یام‌یام</a>
-          <a href="/#company">دربارهٔ ما</a>
-        </nav>
-        <address>
-          <a href={`tel:${phone}`}><Phone size={17} /><bdi dir="ltr">{phone}</bdi></a>
-          <a href={`mailto:${email}`}><Mail size={18} /><bdi dir="ltr">{email}</bdi></a>
-        </address>
-        <a href="#main-content" aria-label="بازگشت به بالا"><ArrowUp size={22} /></a>
-      </div>
-    </footer>
   );
 }

@@ -227,3 +227,18 @@
 @keyframes toss {
   from { transform: translateY(9vw) scale(.52) rotate(-42deg); opacity: 0; }
 }
+
+.footer > div { max-width: min(1240px, 100% - var(--side-gutter) * 2); flex-wrap: wrap; }
+.footer > div nav { flex-wrap: wrap; gap: 2px 19px; justify-content: center; }
+.footer address { flex-direction: column; gap: 0; align-items: start; }
+@media (max-width: 1150px) {
+  .footer > div { justify-content: center; }
+  .footer > div nav { width: 100%; order: 2; }
+  .footer address { width: auto; order: 0; }
+}
+@media (max-width: 480px) {
+  .footer > div { width: 94%; gap: 5px; }
+  .footer address { font-size: 13px; }
+  .footer > div nav { padding-top: 12px; }
+  .footer img { width: 47px; }
+}

@@ -1,13 +1,15 @@
+import { Languages } from "@/components/site-shell";
+import { guidePosts } from "@/lib/guides";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import { StructuredData } from "@/components/structured-data";
-import { posts, postPath, photoPath } from "@/lib/journal";
+import { posts, kitchenPosts, postPath, photoPath } from "@/lib/journal";
 import { pageMetadata, site, publisher } from "@/lib/seo";
 import styles from "./blog.module.css";
 
-const title = "مجلهٔ یام‌یام | دستور غذا و فوت‌وفن آشپزی با رب گوجه";
+const title = "مجلهٔ یام‌یام | دستور غذا، نگهداری و راهنمای خرید رب گوجه";
 export const metadata = pageMetadata("/blog/", title,
-  "طرز تهیه غذا با رب گوجه‌فرنگی را در مجلهٔ یام‌یام بخوانید. آموزش املت قهوه‌خانه‌ای، پاستا با سس گوجه و نکات تفت دادن رب برای آشپزی خانگی.",
+  "از پخت املت و پاستا تا نگهداری رب، خواندن بریکس و محاسبهٔ قیمت هر کیلو رب گوجه‌فرنگی. راهنماهای یام‌یام برای آشپزخانه و خریداران عمده.",
   photoPath(posts[0]));
 
 export default function BlogPage() {
@@ -22,10 +24,12 @@ export default function BlogPage() {
       }} />
       <div className={styles.wrap}>
         <div className={styles.intro}>
-          <p>دستور غذا و فوت‌وفن آشپزی</p>
+          <Languages lang="fa" page="blog" />
           <h1>مجلهٔ <em>یام‌یام</em></h1>
+          <nav className={styles.jump}><a href="#kitchen">آشپزی</a><a href="#guides">راهنماهای خرید و نگهداری</a></nav>
         </div>
-        {posts.map((post, index) => (
+        <h2 id="kitchen">از آشپزخانهٔ یام‌یام</h2>
+        {kitchenPosts.map((post, index) => (
           <article key={post.slug}>
             <a className={styles.entry} href={postPath(post)}>
               <Image width={720} height={480} alt={post.alt} src={photoPath(post, 720)}
@@ -39,6 +43,19 @@ export default function BlogPage() {
             </a>
           </article>
         ))}
+        <section id="guides" className={styles.guideList}>
+          <h2>خرید و نگهداری رب گوجه‌فرنگی</h2>
+          {guidePosts.map(post => (
+            <article key={post.slug}>
+              <a href={postPath(post)}>
+                <span className={styles.category}>{post.category}</span>
+                <h3>{post.title}</h3>
+                <p>{post.summary}</p>
+                <ArrowLeft size={22} />
+              </a>
+            </article>
+          ))}
+        </section>
       </div>
     </div>
   );

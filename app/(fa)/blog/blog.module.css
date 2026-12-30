@@ -61,3 +61,16 @@
   .related article a { aspect-ratio: 1.1; }
   .product { gap: 18px; }
 }
+
+.jump { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; justify-content: center; }
+.jump a { color: #a01514; background: #ffe9db; border-radius: 22px; padding: 8px 18px; font-size: 15px; font-weight: 720; }
+.jump a:hover { background: #ffd2be; }
+.guideList { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,390px),1fr)); gap: 18px; margin-top: 40px; }
+.guideList h2 { grid-column: 1 / -1; margin-bottom: 12px; }
+.guideList article a { display: block; height: 100%; background: white; border: 1px solid #f1ddd5; border-radius: 24px; padding: 24px; }
+.guideList h3 { font-size: clamp(20px,1.8vw,26px); line-height: 1.65; margin: 6px 0; }
+.guideList svg { color: var(--brand); margin-top: 12px; }
+.guideList a:hover h3, .source a { color: var(--brand); }
+.body .source { margin-top: 18px; font-size: 15px; }
+.source a { text-decoration: underline; }
+.hero[data-guide] { object-fit: contain; background: radial-gradient(ellipse,#fff9ec,#ffe5d4); padding-block: 18px; }

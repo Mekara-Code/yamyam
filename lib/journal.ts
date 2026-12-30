@@ -1,3 +1,6 @@
+import { guidePosts } from "./guides";
+import type { PageKey } from "./routes";
+
 export type Post = {
   slug: string;
   category: string;
@@ -9,6 +12,8 @@ export type Post = {
   alt: string;
   intro: string;
   ingredients?: string[];
+  source?: { name: string; url: string };
+  link?: PageKey;
   sections: { title: string; text: string }[];
 };
 
@@ -17,10 +22,11 @@ export function postPath(post: Post) {
 }
 
 export function photoPath(post: Post, width: 720 | 1440 = 1440) {
+  if (post.photo.startsWith("/")) return post.photo;
   return `/images/journal/${post.photo}-${width}.webp`;
 }
 
-export const posts: Post[] = [
+export const kitchenPosts: Post[] = [
   {
     slug: "persian-tomato-omelet",
     category: "صبحانه",
@@ -115,3 +121,5 @@ export const posts: Post[] = [
     ],
   },
 ];
+
+export const posts = [...kitchenPosts, ...guidePosts];

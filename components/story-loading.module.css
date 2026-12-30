@@ -14,7 +14,7 @@ body:has(.loader) :global(.site-header) { visibility: hidden; }
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at center, #fffdf9 0%, #fcf2e9 58%, #f3d9ce 100%);
-  transition: opacity 640ms 80ms cubic-bezier(.33, 0, .2, 1);
+  transition: opacity 420ms 40ms cubic-bezier(.33, 0, .2, 1);
 }
 
 .center {
@@ -33,17 +33,11 @@ body:has(.loader) :global(.site-header) { visibility: hidden; }
   box-shadow: 0 0 0 10px #ad442412, 0 0 42px #c54d2222;
 }
 
-.progress, .sweep {
+.sweep {
   position: absolute;
-  inset: -1px;
+  inset: -11px;
   border-radius: inherit;
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-}
-
-.progress { background: conic-gradient(#7f1712, #db4f32 var(--progress), transparent var(--progress)); }
-
-.sweep {
-  inset: -11px;
   background: conic-gradient(from 10deg, transparent 76%, #e2553030 86%, #ce3120 98%, #fff0);
   animation: orbit 1.5s linear infinite;
 }
@@ -59,12 +53,8 @@ body:has(.loader) :global(.site-header) { visibility: hidden; }
   font-weight: 650;
 }
 
-.percent {
-  color: #a42419;
-  font-variant-numeric: tabular-nums;
-}
-
 .orbits, .status { transition: opacity 220ms ease; }
+.loader[data-story-loading="leaving"] { pointer-events: none; }
 .loader[data-story-loading="leaving"] :is(.curtain, .orbits, .status) { opacity: 0; }
 
 @keyframes orbit {

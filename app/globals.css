@@ -382,3 +382,26 @@ body { background: white; }
   .dock-tomato svg { animation: none; }
   .navigation .nav-icon, .header-bar, .contact-tomato, .brand-logo, .nav-title { transition-property: none; }
 }
+
+.languages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  margin: 20px auto 0;
+  font: 650 14px/1.5 var(--font);
+}
+.languages a { display: inline-flex; align-items: center; padding: 6px 12px; min-height: 40px; border-radius: 24px; }
+.languages a:hover { color: var(--brand); }
+.languages a[aria-current] { color: #96221c; background: #ffe5d9; }
+html[dir="ltr"] .navigation a { font-size: 12px; }
+@media (max-width: 400px) {
+  .languages a { padding-inline: 8px; }
+  html[dir="ltr"] .navigation a { font-size: 11px; }
+}
+
+@media print {
+  .site-header, .skip-link, body > footer, .languages { display: none; }
+}

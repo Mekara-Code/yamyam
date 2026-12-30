@@ -3,13 +3,13 @@
 import Image from "next/image";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue, type MotionStyle } from "framer-motion";
-import { ArrowDown, ArrowDownLeft, BookOpen } from "lucide-react";
+import { ArrowDown, ArrowDownLeft, Package } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { createPortraitFrames } from "./portrait-frames";
 import { StoryLoading } from "./story-loading";
-import { desktopVideo, portraitQuery, portraitVideo, releaseStorySource, useStorySource } from "./use-story-source";
+import { desktopVideo, portraitQuery, portraitVideo, useStorySource } from "./use-story-source";
 import styles from "./video-story.module.css";
 
 const videoEnd = 0.95;
@@ -73,13 +73,19 @@ export function VideoStory() {
   const keyboardDestination = useRef<{ element: HTMLElement; frame: number } | null>(null);
   const initialAnchorHandled = useRef(false);
   const retainedScrollProgress = useRef<number | null>(null);
-  const { source, loadingProgress } = useStorySource();
+  const source = useStorySource();
   const [firstMediaReady, setFirstMediaReady] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [scrubEnabled, setScrubEnabled] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const finishLoader = useCallback(() => setShowLoader(false), []);
+
+  // A slow frame or video request must never keep the page behind the logo.
+  useLayoutEffect(() => {
+    const timer = window.setTimeout(() => setFirstMediaReady(true), 850);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const progress = useMotionValue(0);
   const renderedProgress = useMotionValue(0);
@@ -183,10 +189,10 @@ export function VideoStory() {
       window.clearTimeout(readyTimer);
       activeVideo = url;
       lastFrame = 0;
-      video.preload = "auto";
+      video.preload = source?.motion ? "auto" : "metadata";
       video.src = url;
       video.load();
-      readyTimer = window.setTimeout(handleVideoFailure, playbackTimeout);
+      if (source?.motion) readyTimer = window.setTimeout(handleVideoFailure, playbackTimeout);
     }
 
     function seekFrame() {
@@ -263,11 +269,11 @@ export function VideoStory() {
       ScrollTrigger.update();
     }
 
-    if (source.kind === "frames" && canvas) {
+    if (source.frames && canvas) {
       frames = createPortraitFrames(canvas, (position) => {
         renderedProgress.set(position);
         showMedia();
-      }, () => installVideo(directVideo), source.urls);
+      }, () => installVideo(directVideo));
     }
 
     if (frames) {
@@ -275,7 +281,7 @@ export function VideoStory() {
       readyTimer = window.setTimeout(() => installVideo(directVideo), playbackTimeout);
       frames.render(playhead.progress / videoEnd);
     } else {
-      installVideo(source.kind === "video" ? source.url : directVideo);
+      installVideo(directVideo);
     }
 
     return () => {
@@ -294,7 +300,6 @@ export function VideoStory() {
       video.preload = "none";
       video.removeAttribute("src");
       video.load();
-      releaseStorySource(source);
     };
   }, [source, progress, renderedProgress]);
 
@@ -340,7 +345,7 @@ export function VideoStory() {
             <picture>
               <source media={portraitQuery} srcSet={`${portraitVideo}-poster.webp?v=2`} width={720} height={1440} />
               <Image src={`${desktopVideo}-poster.webp?v=2`} alt="" width={1600} height={900}
-                loading="eager" fetchPriority="high" />
+                loading="eager" fetchPriority="high" onLoad={() => setFirstMediaReady(true)} />
             </picture>
             <video
               ref={videoRef}
@@ -362,7 +367,8 @@ export function VideoStory() {
 
           <motion.div className={`${styles.caption} ${styles.copy}`}
             style={scrubEnabled ? { opacity: openingOpacity, visibility: openingVisibility } : undefined}>
-            <h1 className={styles.openingTitle} id="video-story-title">
+            <div className={styles.openingTitle}>
+              <h1 className={styles.name} id="video-story-title">رب گوجه‌فرنگی یام‌یام</h1>
               <span className={styles.mask}>
                 <motion.span style={scrubEnabled ? { y: openingLineY, opacity: openingLineOpacity } : undefined}>
                   غذا با یام‌یام
@@ -373,7 +379,7 @@ export function VideoStory() {
                   جان می‌گیرد.
                 </motion.em>
               </span>
-            </h1>
+            </div>
             <motion.svg viewBox="0 0 252 18" className={styles.underline} aria-hidden="true"
               style={scrubEnabled ? { scaleX: underlineScale, opacity: openingAccentOpacity } : undefined}>
               <path fill="currentColor" d="M2 13Q88 -9 239 6L251 10Q124 3 11 17ZM217 11Q147 8 111 15Q160 12 217 13Z" />
@@ -431,8 +437,8 @@ export function VideoStory() {
               <dd>۸۰۰ گرم</dd>
             </dl>
           </motion.div>
-          <motion.a href="#journal" className={styles.action} style={scrubEnabled ? productDetails : undefined}>
-            <BookOpen size={18} />مجلهٔ یام‌یام <ArrowDown size={16} />
+          <motion.a href="/products/tomato-paste-800g/" className={styles.action} style={scrubEnabled ? productDetails : undefined}>
+            <Package size={18} />مشخصات محصول <ArrowDownLeft size={16} />
           </motion.a>
         </motion.section>
 
@@ -440,7 +446,7 @@ export function VideoStory() {
           <motion.span style={{ scaleX: progress }} />
         </motion.div>
       </div>
-      {showLoader && <StoryLoading progress={loadingProgress} ready={firstMediaReady} onComplete={finishLoader} />}
+      {showLoader && <StoryLoading ready={firstMediaReady} onComplete={finishLoader} />}
     </section>
   );
 }

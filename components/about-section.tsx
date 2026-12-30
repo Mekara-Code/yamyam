@@ -3,37 +3,37 @@ import { ArrowLeft, BookOpenText, Mail, Phone } from "lucide-react";
 import { email, phone } from "@/lib/contact";
 import styles from "./about-section.module.css";
 
-export function AboutSection({ standalone = false }: { standalone?: boolean }) {
-  const Heading = standalone ? "h1" : "h2";
+export function AboutSection() {
   return (
-    <div className={styles.about} data-standalone={standalone || undefined}>
+    <div className={styles.about}>
       <section id="company" className={styles.story} aria-labelledby="about-title">
         <div className={styles.heading}>
           <p>از گوجه تا سفره</p>
-          <Heading id="about-title">دربارهٔ <em>یام‌یام</em></Heading>
+          <h2 id="about-title">دربارهٔ <em>یام‌یام</em></h2>
         </div>
         <div className={styles.photo}>
           <picture>
             <source media="(max-width: 600px)" srcSet="/images/tomato-story/kitchen-small.webp" />
             <Image src="/images/tomato-story/kitchen.webp" width={1536} height={1024}
               alt="بشقاب پاستا با سس گوجه و ریحان تازه روی میز آشپزخانه"
-              loading={standalone ? "eager" : "lazy"} fetchPriority={standalone ? "high" : "auto"} />
+              loading="lazy" />
           </picture>
           <Image className={styles.can} src="/images/tomato-story/can.webp" width={724} height={907}
-            alt="قوطی رب گوجه‌فرنگی یام‌یام" loading={standalone ? "eager" : "lazy"} />
+            alt="قوطی رب گوجه‌فرنگی یام‌یام" loading="lazy" />
         </div>
         <div className={styles.copy}>
           <p>
             برای ما در یام‌یام، عطر آشپزخانه از همان لحظه‌ای شروع می‌شود که یک قاشق رب کنار پیازداغ به جلزولز می‌افتد.
-            رب گوجه‌فرنگی یام‌یام را در قوطی ۸۰۰ گرمی عرضه می‌کنیم، برای املت صبح جمعه، خورش جاافتادهٔ ظهر و سس پاستای شب.
+            رب گوجه‌فرنگی یام‌یام را در قوطی‌های ۴۰۰ و ۸۰۰ گرمی عرضه می‌کنیم، برای املت صبح جمعه، خورش جاافتادهٔ ظهر و سس پاستای شب.
           </p>
           <p>
             در مجلهٔ یام‌یام از تجربه‌های کوچک آشپزی می‌نویسیم. از کجا بفهمیم رب به اندازهٔ کافی تفت خورده؟
             چطور سس گوجه را به رشته‌های پاستا بچسبانیم؟ برای هر سؤال، راهی پیشنهاد می‌کنیم که بتوانید در آشپزخانهٔ خودتان امتحان کنید.
           </p>
           <div className={styles.links}>
-            <a href={standalone ? "/#about" : "#about"}>آشنایی با محصول <ArrowLeft size={18} /></a>
-            <a href={standalone ? "/blog/" : "#journal"}><BookOpenText size={19} /> مجلهٔ یام‌یام</a>
+            <a href="/products/tomato-paste-800g/">آشنایی با محصول <ArrowLeft size={18} /></a>
+            <a href="/about/">بیشتر دربارهٔ یام‌یام</a>
+            <a href="#journal"><BookOpenText size={19} /> مجلهٔ یام‌یام</a>
           </div>
         </div>
       </section>

@@ -1,13 +1,11 @@
 import Image from "next/image";
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef } from "react";
 import styles from "./story-loading.module.css";
 
 export function StoryLoading({
-  progress,
   ready,
   onComplete,
 }: {
-  progress: number;
   ready: boolean;
   onComplete: () => void;
 }) {
@@ -37,7 +35,7 @@ export function StoryLoading({
 
       flight = logo.animate(
         [{ transform: "none" }, { transform: `translate3d(${x}px, ${y}px, 0) scale(${scale})` }],
-        { duration: 760, easing: "cubic-bezier(.22, .78, .25, 1)", fill: "forwards" },
+        { duration: 520, easing: "cubic-bezier(.22, .78, .25, 1)", fill: "forwards" },
       );
       void flight.finished.then(onComplete, () => {});
     });
@@ -48,22 +46,20 @@ export function StoryLoading({
     };
   }, [ready, onComplete]);
 
-  const percent = Math.round(progress * 100);
+
 
   return (
     <div className={styles.loader} data-story-loading={ready ? "leaving" : "pending"}>
       <div className={styles.curtain} />
       <div className={styles.center}>
-        <div className={styles.orbits} aria-hidden="true" style={{ "--progress": `${percent}%` } as CSSProperties}>
-          <div className={styles.progress} />
+        <div className={styles.orbits} aria-hidden="true">
           <div className={styles.sweep} />
         </div>
         <div className={styles.logo} ref={logoRef}>
           <Image src="/images/yamyam-logo.png" width={228} height={228} alt="" loading="eager" fetchPriority="high" />
         </div>
-        <div className={styles.status} role="progressbar" aria-label="در حال آماده‌سازی" aria-valuenow={percent || undefined}>
+        <div className={styles.status} role="status">
           <span>در حال آماده‌سازی</span>
-          {percent > 0 && <span className={styles.percent}>{progress.toLocaleString("fa-IR", { style: "percent" })}</span>}
         </div>
       </div>
     </div>

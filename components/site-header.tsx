@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { labels, localPath, type Lang } from "@/lib/routes";
 import { Mail } from "lucide-react";
 import { phone, email } from "@/lib/contact";
 import { DockIcon, DockIndicator, type Section } from "./dock-indicator";
@@ -26,13 +27,17 @@ function HeaderGlass() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ lang }: { lang: Lang }) {
+  const ui = labels[lang];
   const pathname = usePathname();
   const home = pathname === "/";
   const [section, setSection] = useState<Section>("story");
   const [destination, setDestination] = useState<Section | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const active = home ? destination ?? section : pathname.startsWith("/about") ? "company" : "journal";
+  const active = home ? destination ?? section
+    : pathname === localPath(lang, "home") ? "story"
+    : pathname.includes("/blog") ? "journal"
+    : /\/(about|contact)/.test(pathname) ? "company" : "product";
 
   // Keep the tapped tab selected while native smooth scrolling passes other sections.
   useEffect(() => {
@@ -79,21 +84,21 @@ export function SiteHeader() {
   }, [home]);
 
   const links = [
-    { id: "story", label: "خانه", href: home ? "#story" : "/" },
-    { id: "product", label: "محصول", href: home ? "#about" : "/#about" },
-    { id: "journal", label: "مجله", href: home ? "#journal" : "/blog/" },
-    { id: "company", label: "درباره ما", href: home ? "#company" : "/#company" },
+    { id: "story", label: ui.home, href: home ? "#story" : localPath(lang, "home") },
+    { id: "product", label: lang === "fa" ? "محصول" : ui.products, href: home ? "#about" : localPath(lang, "product") },
+    { id: "journal", label: ui.blog, href: home ? "#journal" : localPath(lang, "blog") },
+    { id: "company", label: ui.about, href: home ? "#company" : localPath(lang, "about") },
   ] as const;
   return (
-    <header className="site-header" data-compact={!home || scrolled || undefined}>
+    <header className="site-header" dir="rtl" data-compact={!home || scrolled || undefined}>
       <div className="header-row">
         <div className="header-bar">
           <HeaderGlass />
-          <a className="brand-link" href={home ? "#home" : "/"} aria-label="صفحهٔ اصلی یام‌یام">
+          <a className="brand-link" href={home ? "#home" : localPath(lang, "home")} aria-label={ui.home}>
             <Image className="brand-logo" src="/images/yamyam-logo.png" width={120} height={120} alt="" loading="eager" />
           </a>
           <address className="header-contact">
-            <a href={`tel:${phone}`} aria-label={`شماره تماس یام‌یام، ${phone}`}>
+            <a href={`tel:${phone}`} aria-label={phone}>
               <span className="contact-tomato">
                 <svg className="handset" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
                   <path d="M6.5 1.6C8.6.4 10.1 1 11.1 3l2.4 4.8c.8 1.7.5 2.8-1 4l-2.1 1.6a21 21 0 0 0 8.2 8.2l1.6-2.1c1.2-1.5 2.3-1.8 4-1l4.8 2.4c2 1 2.6 2.5 1.4 4.6l-1.2 2.1c-1.4 2.5-4 3.8-6.9 3C12.2 28 4 19.8 1.4 9.7c-.8-2.9.5-5.5 3-6.9Z" />
@@ -101,16 +106,16 @@ export function SiteHeader() {
               </span>
               <bdi dir="ltr">{phone}</bdi>
             </a>
-            <a href={`mailto:${email}`} aria-label={`ایمیل یام‌یام، ${email}`}>
+            <a href={`mailto:${email}`} aria-label={email}>
               <span className="contact-tomato"><Mail size={18} aria-hidden="true" /></span>
               <bdi dir="ltr">{email}</bdi>
             </a>
           </address>
         </div>
-        <nav className="navigation" aria-label="ناوبری اصلی">
+        <nav className="navigation" aria-label={ui.links}>
           <DockIndicator section={active} index={links.findIndex(link => link.id === active)} />
           {links.map(({ id, label, href }) => (
-            <a key={id} href={href} aria-current={active === id ? (home ? "location" : "page") : undefined}
+            <a key={id} href={href} aria-current={active === id ? (home || pathname !== href ? "location" : "page") : undefined}
               onClick={event => {
                 if (home && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) setDestination(id);
               }}>

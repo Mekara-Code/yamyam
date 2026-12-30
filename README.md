@@ -29,11 +29,17 @@ The project uses Next.js static export. The production files are generated in `o
 
 ## Publishing a journal article
 
-1. Add an entry to `posts` in [lib/journal.ts](lib/journal.ts) with a unique URL slug, publication date, photo name, Persian copy, and descriptive alternative text. List the newest posts first. The first three appear on the home page.
+1. Add an entry to `kitchenPosts` in [lib/journal.ts](lib/journal.ts) with a unique URL slug, publication date, photo name, Persian copy, and descriptive alternative text. List the newest posts first. The first three appear on the home page.
 2. Save the article photo in `public/images/journal/` as `<photo>-720.webp` (720 × 480) and `<photo>-1440.webp` (1440 × 960). Keep the main subject in the centre for the narrower home page cards.
 3. Run `npm run build`. Check the exported article, canonical URL, and `out/sitemap.xml` before publishing. The site URL is configured in `lib/seo.ts`.
 
 The [photo prompts](docs/journal-photography.md) describe the style used for the first three stories.
+
+## Search and localisation
+
+The Persian root lives under `app/(fa)`. The other languages use `app/[lang]` and the same catalogue, case calculator and structured data components. Edit `lib/routes.ts` for routes and labels. Market copy is in `lib/market.ts`, `lib/international.ts`, `lib/market-ar.ts` and `lib/market-ru.ts`. Untranslated Persian guides have their own canonical URLs without speculative translations. The catalogue specifications follow the 800 g label and the two case sizes provided by Yam Yam. Offer and rating values must come from published commercial data.
+
+Add editorial guides to `lib/guides.ts`. Run `npm run build` then `python scripts/check-seo.py` to validate the sitemap against the export, internal links, fragments, headings, language alternates, canonical URLs, media and JSON-LD. Use real production URLs in Search Console. The sitemap is available at [www.yamyamgroup.com/sitemap.xml](https://www.yamyamgroup.com/sitemap.xml).
 
 ## Product assets
 
