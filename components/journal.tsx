@@ -39,7 +39,7 @@ export function Journal() {
                 <i key={i} style={{ rotate: (i * 20 + 9) + "deg", animationDelay: (i % 4) * .075 + "s" }} />
               ))}
             </div>
-            <p>مجلهٔ یام‌یام</p>
+            <p>مجلهٔ یام یام</p>
             <h2 id="journal-title">امروز <em>چی بپزیم؟</em></h2>
           </div>
           <PostCards items={kitchenPosts} />

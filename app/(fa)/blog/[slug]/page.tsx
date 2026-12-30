@@ -25,7 +25,7 @@ async function findPost(params: PageProps["params"]) {
 
 export async function generateMetadata({ params }: PageProps) {
   const post = await findPost(params);
-  return pageMetadata(postPath(post), post.title + " | مجلهٔ یام‌یام", post.summary, photoPath(post), post.published);
+  return pageMetadata(postPath(post), post.title + " | مجلهٔ یام یام", post.summary, photoPath(post), post.published);
 }
 
 export default async function ArticlePage({ params }: PageProps) {
@@ -59,8 +59,8 @@ export default async function ArticlePage({ params }: PageProps) {
           {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "یام‌یام", item: site + "/" },
-              { "@type": "ListItem", position: 2, name: "مجلهٔ یام‌یام", item: site + "/blog/" },
+              { "@type": "ListItem", position: 1, name: "یام یام", item: site + "/" },
+              { "@type": "ListItem", position: 2, name: "مجلهٔ یام یام", item: site + "/blog/" },
               { "@type": "ListItem", position: 3, name: post.title, item: url },
             ],
           },
@@ -69,13 +69,13 @@ export default async function ArticlePage({ params }: PageProps) {
       <div className={styles.wrap}>
         <article>
           <nav className={styles.crumbs} aria-label="مسیر صفحه">
-            <a href="/">یام‌یام</a><ChevronLeft size={15} />
-            <a href="/blog/">مجلهٔ یام‌یام</a><ChevronLeft size={15} />
+            <a href="/">یام یام</a><ChevronLeft size={15} />
+            <a href="/blog/">مجلهٔ یام یام</a><ChevronLeft size={15} />
             <span aria-current="page">{post.category}</span>
           </nav>
           <header className={styles.head}>
             <h1>{post.title}</h1>
-            <p>یام‌یام <span aria-hidden="true">·</span> <time dateTime={post.published}>{date}</time></p>
+            <p>یام یام <span aria-hidden="true">·</span> <time dateTime={post.published}>{date}</time></p>
           </header>
           <picture>
             <source media="(max-width: 600px)" srcSet={photoPath(post, 720)} />

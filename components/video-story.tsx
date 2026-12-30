@@ -14,7 +14,7 @@ import styles from "./video-story.module.css";
 
 const videoEnd = 0.95;
 const playbackTimeout = 12_000;
-const storyMediaLabel = "پاشش رب و گوجه‌ها دور قوطی یام‌یام می‌چرخد و رب داخل قوطی می‌ریزد.";
+const storyMediaLabel = "پاشش رب و گوجه‌ها دور قوطی یام یام می‌چرخد و رب داخل قوطی می‌ریزد.";
 
 // Positions refer to the frame actually on screen, including the portrait atlas.
 const spiralStart = 0.365;
@@ -368,10 +368,10 @@ export function VideoStory() {
           <motion.div className={`${styles.caption} ${styles.copy}`}
             style={scrubEnabled ? { opacity: openingOpacity, visibility: openingVisibility } : undefined}>
             <div className={styles.openingTitle}>
-              <h1 className={styles.name} id="video-story-title">رب گوجه‌فرنگی یام‌یام</h1>
+              <h1 className={styles.name} id="video-story-title">یام یام، رب گوجه‌فرنگی ایرانی</h1>
               <span className={styles.mask}>
                 <motion.span style={scrubEnabled ? { y: openingLineY, opacity: openingLineOpacity } : undefined}>
-                  غذا با یام‌یام
+                  غذا با یام یام
                 </motion.span>
               </span>
               <span className={styles.mask}>
@@ -422,7 +422,7 @@ export function VideoStory() {
           style={scrubEnabled ? { opacity: productLabel.opacity, visibility: productLabel.visibility } : undefined}
         >
           <motion.p className={styles.productLabel} style={scrubEnabled ? { y: productLabel.y } : undefined}>
-            رب گوجه‌فرنگی یام‌یام
+            رب گوجه‌فرنگی یام یام
           </motion.p>
           <div className={styles.mask}>
             <motion.h2 className={styles.productTitle} id="product-title" ref={productTitleRef} tabIndex={-1}

@@ -1,8 +1,8 @@
 import "@/app/globals.css";
 import Image from "next/image";
-import { ArrowUp, Mail, Phone } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { SiteHeader } from "./site-header";
-import { phone, email } from "@/lib/contact";
+import { ContactLinks } from "./contact-links";
 import { labels, localPath, languages, languageNames, type Lang, type PageKey } from "@/lib/routes";
 import styles from "./journal.module.css";
 
@@ -26,16 +26,13 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
         <main id="main-content" tabIndex={-1}>{children}</main>
         <footer className={styles.footer}>
           <div className="container">
-            <a href={localPath(lang, "home")} aria-label={ui.home}>
+            <a href={localPath(lang, "home")} aria-label={`${ui.brand} · ${ui.home}`}>
               <Image width={76} height={76} alt={ui.brand} src="/images/yamyam-logo.png" />
             </a>
             <nav aria-label={ui.links}>
               {pages.map(page => <a key={page} href={localPath(lang, page)}>{ui[page]}</a>)}
             </nav>
-            <address>
-              <a href={`tel:${phone}`}><Phone size={17} /><bdi dir="ltr">{phone}</bdi></a>
-              <a href={`mailto:${email}`}><Mail size={18} /><bdi dir="ltr">{email}</bdi></a>
-            </address>
+            <ContactLinks lang={lang} />
             <a href="#main-content" aria-label={ui.top}><ArrowUp size={22} /></a>
           </div>
           <Languages lang={lang} page="home" />

@@ -1,14 +1,28 @@
 import type { Metadata } from "next";
-import { email, phone } from "./contact";
-import { keys, languages, localPath, routes, type Lang, type PageKey } from "./routes";
+import { email, instagram, phone } from "./contact";
+import { keys, labels, languages, localPath, routes, type Lang, type PageKey } from "./routes";
 
 export const site = "https://www.yamyamgroup.com";
+const logoPath = "/images/yamyam-logo.png";
+const identity = {
+  name: labels.fa.brand,
+  alternateName: [labels.en.brand, "یام‌یام", labels.ar.brand, "Ям Ям"],
+  url: site + "/",
+};
+export const brand = {
+  "@type": "Brand", "@id": site + "/#brand",
+  ...identity, logo: site + logoPath, sameAs: [instagram],
+};
 export const publisher = {
   "@type": "Organization", "@id": site + "/#organization",
-  name: "یام‌یام", alternateName: ["Yam Yam", "یام یام", "يام يام", "Ям Ям"],
-  url: site + "/",
-  logo: { "@type": "ImageObject", url: site + "/images/yamyam-logo.png" },
-  telephone: phone, email,
+  ...identity, brand,
+  logo: { "@type": "ImageObject", url: site + logoPath, width: 300, height: 300 },
+  telephone: phone, email, sameAs: [instagram],
+};
+export const website = {
+  "@type": "WebSite", "@id": site + "/#website",
+  ...identity, inLanguage: languages,
+  publisher: { "@id": publisher["@id"] },
 };
 
 export function alternates(page: PageKey) {
@@ -24,11 +38,15 @@ export function pageMetadata(path: string, title: string, description: string, i
   const images = [{ url: site + image, alt: title }];
   return {
     title, description,
+    icons: {
+      icon: { url: logoPath, type: "image/png", sizes: "300x300" },
+      apple: { url: "/apple-icon.png", type: "image/png", sizes: "180x180" },
+    },
     alternates: { canonical: url, languages: page ? alternates(page) : undefined },
     openGraph: {
       type: published ? "article" : "website",
       ...(published && { publishedTime: published }),
-      title, description, siteName: lang === "fa" ? "یام‌یام" : "Yam Yam", url,
+      title, description, siteName: labels[lang].brand, url,
       locale: { fa: "fa_IR", ar: "ar_SA", en: "en_US", ru: "ru_RU" }[lang], images,
     },
     twitter: { card: "summary_large_image", title, description, images },

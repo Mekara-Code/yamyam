@@ -6,7 +6,7 @@ import en from "@/lib/international";
 import ru from "@/lib/market-ru";
 import ar from "@/lib/market-ar";
 import { labels, localPath, type Lang, type PageKey } from "@/lib/routes";
-import { crumbs, pageMetadata, publisher, site } from "@/lib/seo";
+import { brand, crumbs, pageMetadata, publisher, site, website } from "@/lib/seo";
 import { StructuredData } from "./structured-data";
 import { PackCalculator } from "./pack-calculator";
 import { Languages } from "./site-shell";
@@ -67,7 +67,7 @@ export function MarketPage({ page, lang = "fa" }: { page: PageKey; lang?: Lang }
   const isScene = trade || page === "about" || page === "blog";
   const entity = product ? {
     "@type": "Product", "@id": url + "#product", name: title, url, description: intro,
-    brand: { "@type": "Brand", name: "Yam Yam" },
+    brand: { "@id": brand["@id"] },
     ...(page === "product" && { image: [site + photo] }),
     weight: { "@type": "QuantitativeValue", value: weight, unitCode: "GRM" },
     countryOfOrigin: { "@type": "Country", name: "Iran" },
@@ -76,6 +76,10 @@ export function MarketPage({ page, lang = "fa" }: { page: PageKey; lang?: Lang }
     "@type": page === "about" ? "AboutPage" : page === "contact" ? "ContactPage"
       : page === "products" ? "CollectionPage" : "WebPage",
     url, name: title, description: intro, inLanguage: lang, publisher: { "@id": publisher["@id"] },
+    isPartOf: { "@id": website["@id"] },
+    ...(page === "about" || page === "contact" || page === "home"
+      ? { mainEntity: { "@id": publisher["@id"] } }
+      : { about: { "@id": brand["@id"] } }),
   };
   return (
     <div className={styles.page}>

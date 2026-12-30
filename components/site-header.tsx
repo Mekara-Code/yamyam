@@ -94,8 +94,8 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       <div className="header-row">
         <div className="header-bar">
           <HeaderGlass />
-          <a className="brand-link" href={home ? "#home" : localPath(lang, "home")} aria-label={ui.home}>
-            <Image className="brand-logo" src="/images/yamyam-logo.png" width={120} height={120} alt="" loading="eager" />
+          <a className="brand-link" href={home ? "#home" : localPath(lang, "home")} aria-label={`${ui.brand} · ${ui.home}`}>
+            <Image className="brand-logo" src="/images/yamyam-logo.png" width={120} height={120} alt={ui.brand} loading="eager" />
           </a>
           <address className="header-contact">
             <a href={`tel:${phone}`} aria-label={phone}>

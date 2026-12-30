@@ -7,9 +7,9 @@ import { posts, kitchenPosts, postPath, photoPath } from "@/lib/journal";
 import { pageMetadata, site, publisher } from "@/lib/seo";
 import styles from "./blog.module.css";
 
-const title = "مجلهٔ یام‌یام | دستور غذا، نگهداری و راهنمای خرید رب گوجه";
+const title = "مجلهٔ یام یام | دستور غذا، نگهداری و راهنمای خرید رب گوجه";
 export const metadata = pageMetadata("/blog/", title,
-  "از پخت املت و پاستا تا نگهداری رب، خواندن بریکس و محاسبهٔ قیمت هر کیلو رب گوجه‌فرنگی. راهنماهای یام‌یام برای آشپزخانه و خریداران عمده.",
+  "از پخت املت و پاستا تا نگهداری رب، خواندن بریکس و محاسبهٔ قیمت هر کیلو رب گوجه‌فرنگی. راهنماهای یام یام برای آشپزخانه و خریداران عمده.",
   photoPath(posts[0]));
 
 export default function BlogPage() {
@@ -25,10 +25,10 @@ export default function BlogPage() {
       <div className={styles.wrap}>
         <div className={styles.intro}>
           <Languages lang="fa" page="blog" />
-          <h1>مجلهٔ <em>یام‌یام</em></h1>
+          <h1>مجلهٔ <em>یام یام</em></h1>
           <nav className={styles.jump}><a href="#kitchen">آشپزی</a><a href="#guides">راهنماهای خرید و نگهداری</a></nav>
         </div>
-        <h2 id="kitchen">از آشپزخانهٔ یام‌یام</h2>
+        <h2 id="kitchen">از آشپزخانهٔ یام یام</h2>
         {kitchenPosts.map((post, index) => (
           <article key={post.slug}>
             <a className={styles.entry} href={postPath(post)}>
