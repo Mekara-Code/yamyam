@@ -28,7 +28,7 @@ export function Journal() {
     <section className={styles.journal} id="journal" aria-labelledby="journal-title">
       <JournalMotion>
         <div className={styles.ingredients} aria-hidden="true" data-reveal>
-          <Image src="/images/tomato-story/tomato-hero.webp" width={230} height={200} alt="" />
+          <Image src="/images/tomato-story/tomato-1.webp" width={230} height={200} fetchPriority="low" alt="" />
           <Image src="/images/tomato-story/basil.webp" width={95} height={95} alt="" />
           <i /><i /><i /><i /><i />
         </div>

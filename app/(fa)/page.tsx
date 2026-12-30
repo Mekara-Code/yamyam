@@ -34,6 +34,8 @@ export default function Home() {
             publisher: { "@id": publisher["@id"] } },
         ],
       }} />
+      <link rel="preload" as="image" href="/videos/yamyam-scroll-portrait-poster.webp?v=2"
+        media="(max-width: 1024px) and (orientation: portrait)" fetchPriority="high" />
       <VideoStory />
       <Journal />
       <section className={styles.home} aria-labelledby="range">

@@ -13,6 +13,12 @@
   .story { --scene-height: 100dvh; }
 }
 
+/* Reserve the scroll track before hydration, keeping the journal below
+   the browser's eager image threshold while the poster loads. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .story[data-initial] { min-height: calc(100lvh + var(--scroll-travel)); }
+}
+
 .story[data-scrub] {
   min-height: calc(var(--scene-height) + var(--scroll-travel));
 }

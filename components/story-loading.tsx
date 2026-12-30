@@ -46,8 +46,6 @@ export function StoryLoading({
     };
   }, [ready, onComplete]);
 
-
-
   return (
     <div className={styles.loader} data-story-loading={ready ? "leaving" : "pending"}>
       <div className={styles.curtain} />

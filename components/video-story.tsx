@@ -334,7 +334,7 @@ export function VideoStory() {
   }
 
   return (
-    <section className={styles.story} id="home" ref={sectionRef} aria-labelledby="video-story-title">
+    <section className={styles.story} id="home" data-initial={!source || undefined} ref={sectionRef} aria-labelledby="video-story-title">
       <span id="story" className={styles.storyAnchor} />
       <span id="about" className={styles.aboutAnchor} />
 
